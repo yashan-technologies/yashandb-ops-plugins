@@ -1,0 +1,4 @@
+interface:
+  display_name: "YashanDB 单 SQL 索引比较"
+  short_description: "按计划操作 ID 比较现有索引并检查遗漏"
+  default_prompt: "使用 $yashandb-sql-index-diagnosis 按执行计划操作 ID 分析这条 YashanDB SQL 的现有索引选择，并验证所有计划对象都已覆盖。"

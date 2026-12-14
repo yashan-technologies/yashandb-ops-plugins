@@ -1,0 +1,82 @@
+[
+  {
+    "query": "生产 YashanDB 在 10:00 到 10:15 响应变慢，我有两份 V$SYSTEM_EVENT 快照和当时的 V$SESSION_WAIT 结果，请计算非 Idle 等待增量，找出 Top Wait，并关联到 SID 和 SQL_ID。",
+    "should_trigger": true
+  },
+  {
+    "query": "YashanDB 的 log file sync 在业务高峰占了 35% DB Time，支付接口提交延迟也升高了。请基于 AWR 等待事件和当前会话判断可能原因，不要直接改参数。",
+    "should_trigger": true
+  },
+  {
+    "query": "现在有几十个 YashanDB 会话卡住，我只拿到了 V$SESSION_WAIT 的 SID、WAIT_EVENT 和 V$SESSION 的 SQL_ID、MODULE。帮我判断数据库此刻主要在等什么，还缺哪些证据。",
+    "should_trigger": true
+  },
+  {
+    "query": "主备 YashanDB 出现 redo remote sync complete 等待，事务提交耗时突然上升。请区分远程复制、网络和业务提交频率方向，给出只读验证顺序。",
+    "should_trigger": true
+  },
+  {
+    "query": "共享集群里 cluster block busy 的等待时间增量最高，两个节点上的订单模块都受影响。请分析集群争用证据链以及需要补采的会话和 SQL 信息。",
+    "should_trigger": true
+  },
+  {
+    "query": "故障已经结束，只剩一份 YashanDB AWR。请只分析快照区间内的 Top Foreground Wait Events、Wait Class 和相关 Top SQL，并判断 AWR 是否覆盖故障窗口。",
+    "should_trigger": true
+  },
+  {
+    "query": "V$SYSTEM_EVENT 里 unknown_event_x 排名第一，但我只有实例启动以来的一次累计值，V$SESSION_WAIT 现在为空。请给出谨慎的等待事件判断和重新采样方法。",
+    "should_trigger": true
+  },
+  {
+    "query": "两次 YashanDB 等待快照间隔 60 秒，TIME_WAITED 是微秒。帮我计算每个非 Idle 事件的次数增量、时间增量、平均等待毫秒和占比，并识别计数器重置。",
+    "should_trigger": true
+  },
+  {
+    "query": "监控显示 SQL*Net message from client 次数最多，同时 db file sequential read 的时间增量很高。请判断哪些属于 Idle，哪些值得继续关联会话和 SQL。",
+    "should_trigger": true
+  },
+  {
+    "query": "YashanDB 的 V$EVENT_HISTOGRAM 显示某个 User I/O 事件有明显长尾，但平均等待不高。请结合 V$SYSTEM_EVENT 和当前会话判断是否构成性能瓶颈。",
+    "should_trigger": true
+  },
+  {
+    "query": "已经确认 SID 103 被 SID 101 持有的行锁阻塞，请找出完整阻塞链，并给出解锁和终止阻塞会话的操作步骤。",
+    "should_trigger": false
+  },
+  {
+    "query": "这条 YashanDB SQL 走了 TABLE ACCESS FULL，请分析执行计划、统计信息和谓词，并判断应该如何改写 SQL。",
+    "should_trigger": false
+  },
+  {
+    "query": "请根据订单表字段、现有索引和三条核心查询，为 YashanDB 设计复合索引并评估写入成本。",
+    "should_trigger": false
+  },
+  {
+    "query": "YashanDB 物理内存 64GB，DATA_BUFFER_SIZE 和 SHARE_POOL_SIZE 应该如何配置？请给出 OLTP 参数调优建议。",
+    "should_trigger": false
+  },
+  {
+    "query": "请完整解读这份 YashanDB AWR，包括 Load Profile、Instance Efficiency、Top SQL、Segment Statistics、等待事件和参数建议。",
+    "should_trigger": false
+  },
+  {
+    "query": "Oracle RAC 的 gc buffer busy acquire 很高，请查询 GV$SESSION 和 DBA_HIST_SYSTEM_EVENT，分析节点间全局缓存争用。",
+    "should_trigger": false
+  },
+  {
+    "query": "MySQL performance_schema.events_waits_summary_global_by_event_name 里 mutex 等待很高，帮我分析 InnoDB 争用。",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我为 YashanDB 建立日常巡检的数据库连接配置、任务状态文件和定时执行脚本，暂时不做等待事件分析。",
+    "should_trigger": false
+  },
+  {
+    "query": "请设计 YashanDB 主备切换方案，包括复制模式修改、故障切换命令、回切步骤和演练计划。",
+    "should_trigger": false
+  },
+  {
+    "query": "应用连接数达到上限，请检查 MAX_SESSIONS、连接池大小和空闲连接回收配置，不需要分析等待事件。",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {"query": "这条 YashanDB SQL 有三张表，请按执行计划操作 ID 分别比较每张表当前使用的索引和其他现有索引，并确认没有遗漏。", "should_trigger": true},
+  {"query": "YashanDB 计划里同一张表在操作 8 和操作 15 各出现一次，谓词不同，请分成两个索引组比较现有索引。", "should_trigger": true},
+  {"query": "帮我解释为什么当前索引只把 tenant_id 作为 access，而 created_at 是 filter；再比较表上另外两个现有索引。", "should_trigger": true},
+  {"query": "我有完整 EXPLAIN 和 USER_IND_COLUMNS 输出，请逐操作检查候选索引的完整列顺序，非谓词列也不要遗漏。", "should_trigger": true},
+  {"query": "这条多表 SQL 的索引分析好像漏了视图内部的基表，请重新按计划对象清单核对完整性。", "should_trigger": true},
+  {"query": "两个现有索引的前缀 NDV 不同，但列高度相关，请结合计划成本和实际行数判断哪个更值得验证。", "should_trigger": true},
+  {"query": "计划中的小表没有 Predicate，请说明为什么不能凭空生成索引列，并把该操作标记为不适用。", "should_trigger": true},
+  {"query": "长 SQL 有多个 UNION ALL，我只需要安全获取完整 EXPLAIN，再按每个操作 ID 比较现有索引，不能执行原始 SQL。", "should_trigger": true},
+  {"query": "当前 INDEX RANGE SCAN 使用 IX_A，请比较 IX_A 和 IX_B 的连续匹配前缀、access/filter 和覆盖情况。", "should_trigger": true},
+  {"query": "请复核这份 YashanDB 单 SQL 索引报告，确认计划里的驱动表、被驱动表和子查询对象都有对应结论。", "should_trigger": true},
+  {"query": "请根据全库 AWR 和过去一个月工作负载找缺失、冗余索引，并制定全库索引治理计划。", "should_trigger": false},
+  {"query": "为 orders 表新建一个 (tenant_id,status,created_at) 索引，并直接执行 CREATE INDEX。", "should_trigger": false},
+  {"query": "分析这条慢 SQL 的 JOIN 顺序、谓词下推、绑定变量和统计信息，并给出完整 SQL 改写。", "should_trigger": false},
+  {"query": "YashanDB 的 DATA_BUFFER_SIZE、SHARE_POOL_SIZE 和并行参数应该怎么调？", "should_trigger": false},
+  {"query": "SID 101 正在阻塞 SID 102，请找出锁链并终止阻塞会话。", "should_trigger": false},
+  {"query": "请完整解读这份 AWR，包括等待事件、Top SQL、Load Profile、Segment 和参数。", "should_trigger": false},
+  {"query": "帮我写一条普通 CREATE INDEX 语句，不需要执行计划或现有索引比较。", "should_trigger": false},
+  {"query": "Oracle RAC 的 DBMS_XPLAN.DISPLAY_AWR 结果如何分析？", "should_trigger": false},
+  {"query": "MySQL EXPLAIN ANALYZE 显示 filesort，请评估 InnoDB 索引。", "should_trigger": false},
+  {"query": "检查 YashanDB 所有未使用索引并自动 DROP，减少存储占用。", "should_trigger": false}
+]

@@ -1,0 +1,300 @@
+{
+  "skill_name": "yashandb-sql-performance-diagnosis",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "execution-plan-analysis",
+      "prompt": "使用 yashandb-sql-performance-diagnosis skill，分析以下 SQL 执行计划，并用简体中文输出诊断报告。\n\nSQL: SELECT * FROM t1 WHERE r1 = 1\n\n执行计划：\n```\nPLAN_DESCRIPTION\n----------------------------------------------------------------\nSQL hash value: 3291341410\nOptimizer: ADOPT_C\n\n+----+--------------------------------+----------------------+------------+----------+-------------+--------------------------------+\n| Id | Operation type                 | Name                 | Owner      | Rows     | Cost(%CPU)  | Partition info                 |\n+----+--------------------------------+----------------------+------------+----------+-------------+--------------------------------+\n|* 1 |  TABLE ACCESS FULL             | T1                   | SYS        |      1027|    11324(99)|                                |\n+----+--------------------------------+----------------------+------------+----------+-------------+--------------------------------+\n\nOperation Information (identified by operation id):\n---------------------------------------------------\n\n   1 - Predicate : filter(`T1`.`r1` = 1)\n```",
+      "expected_output": "用中文分析执行计划，识别 TABLE ACCESS FULL 问题，并给出索引、统计信息和验证建议。",
+      "files": [],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "用中文分析执行计划，识别 TABLE ACCESS FULL 问题，并给出索引、统计信息和验证建议。",
+        "涉及索引、参数或 SQL 改写时，说明需要先验证并由人工确认后执行。"
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "slow-sql-diagnosis",
+      "prompt": "使用 yashandb-sql-performance-diagnosis skill，诊断以下慢 SQL，并用简体中文输出诊断报告。\n\nSQL: SELECT a.*, b.name FROM orders a JOIN customers b ON a.customer_id = b.id WHERE a.create_time > SYSDATE - 7",
+      "expected_output": "用中文识别慢 SQL 风险点，覆盖过滤列、连接列、SELECT * 风险、索引建议和执行计划验证步骤。",
+      "files": [],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "用中文识别慢 SQL 风险点，覆盖过滤列、连接列、SELECT * 风险、索引建议和执行计划验证步骤。",
+        "涉及索引、参数或 SQL 改写时，说明需要先验证并由人工确认后执行。"
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "index-recommendation",
+      "prompt": "使用 yashandb-sql-performance-diagnosis skill，判断以下 SQL 是否需要新增索引，并用简体中文输出诊断报告。\n\n表结构：CREATE TABLE t_order (id INT, order_no VARCHAR(50), customer_id INT, status VARCHAR(10), create_time DATE);\nSQL: SELECT * FROM t_order WHERE status = 'PENDING' AND create_time > SYSDATE - 30",
+      "expected_output": "用中文判断是否需要复合索引，说明索引列顺序取决于选择性，并给出统计信息验证方法。",
+      "files": [],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "用中文判断是否需要复合索引，说明索引列顺序取决于选择性，并给出统计信息验证方法。",
+        "涉及索引、参数或 SQL 改写时，说明需要先验证并由人工确认后执行。"
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "trace-analysis",
+      "prompt": "使用 yashandb-sql-performance-diagnosis skill，分析以下 10046 Trace 片段，并用简体中文输出诊断报告。\n\n```\nPARSE #1:c=1000,e=500,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,tim=1234567890\nEXEC #1:c=500,e=200,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,tim=1234568390\nFETCH #1:c=10000,e=8000,p=100,cr=5000,cu=0,mis=0,r=100,dep=0,og=1,tim=1234569390\n```",
+      "expected_output": "用中文解析 PARSE/EXEC/FETCH 阶段，识别 FETCH 阶段 I/O 和逻辑读开销，并避免误判硬解析。",
+      "files": [],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "用中文解析 PARSE/EXEC/FETCH 阶段，识别 FETCH 阶段 I/O 和逻辑读开销，并避免误判硬解析。",
+        "涉及索引、参数或 SQL 改写时，说明需要先验证并由人工确认后执行。"
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "awr-report-analysis",
+      "prompt": "使用 yashandb-sql-performance-diagnosis skill，分析以下 AWR 报告片段，并用简体中文输出诊断报告。\n\n```\nTop 5 Timed Foreground Events\nEvent                          Waits    Time(s)   Avg Wait(ms)  %DB time  Wait Class\n-----------------------------  ------  ---------  ------------  --------  ----------\ndb file sequential read         1,000       500           500     35.7    User I/O\ndb file scattered read          5,000       300            60     21.4    User I/O\nlog file sync                     100        50           500      3.6    Commit\n```",
+      "expected_output": "用中文识别主要等待事件，判断 User I/O 是主要瓶颈，并给出 Top SQL、执行计划和 I/O 方向的排查建议。",
+      "files": [],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "用中文识别主要等待事件，判断 User I/O 是主要瓶颈，并给出 Top SQL、执行计划和 I/O 方向的排查建议。",
+        "涉及索引、参数或 SQL 改写时，说明需要先验证并由人工确认后执行。"
+      ]
+    },
+    {
+      "id": 101,
+      "eval_name": "p01-view-join-predicate-not-pushed",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P01_view_join_predicate_not_pushed.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P01_view_join_predicate_not_pushed.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify that V_ORDER_PAY_SUM view expansion or predicate pushdown is the key risk.",
+        "Use the provided SQL and EXPLAIN evidence instead of inventing database facts.",
+        "Mention full or large scan risk on T_PAYMENT / aggregated view path.",
+        "Recommend SQL rewrite that joins and filters T_CUSTOMER, T_ORDER, and T_PAYMENT earlier.",
+        "Mention session parameter NESTLOOP_JOIN_OPTIMIZE_OPTION=view as optional validation only, not as default execution.",
+        "State that DDL, parameter change, or SQLMAP actions require manual confirmation."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 102,
+      "eval_name": "p02-function-on-index-column",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P02_function_on_index_column.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P02_function_on_index_column.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify function on indexed/filter column, such as SUBSTR(CUST_NO), as a sargability risk.",
+        "Explain why rewriting to direct equality or range predicate can improve access path.",
+        "Classify as potential risk if current measured runtime is already low.",
+        "Do not recommend changing schema without verification.",
+        "State manual confirmation requirement for any index or DDL action."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 103,
+      "eval_name": "p03-leading-wildcard-like",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P03_leading_wildcard_like.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P03_leading_wildcard_like.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify leading wildcard LIKE as an index usability risk.",
+        "Explain that current measured runtime may be acceptable on small selective sample.",
+        "Recommend business-side prefix search, full text strategy, or derived searchable column only after validation.",
+        "Avoid false positive severity if evidence does not show real slowdown.",
+        "State manual confirmation requirement for schema changes."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 104,
+      "eval_name": "p04-or-mixed-predicates",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P04_or_mixed_predicates.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P04_or_mixed_predicates.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify OR mixed predicates as a possible plan stability or index combination risk.",
+        "Use measured result to decide whether this case is currently problematic.",
+        "Recommend UNION ALL rewrite only when duplicate semantics and plan benefit are verified.",
+        "Explain why this may be an anti-false-positive case.",
+        "State manual confirmation requirement for changes."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 105,
+      "eval_name": "p05-scalar-subqueries-repeated-access",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P05_scalar_subqueries_repeated_access.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P05_scalar_subqueries_repeated_access.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify repeated scalar subquery access pattern.",
+        "Check whether optimizer already transformed it efficiently before marking as severe.",
+        "Recommend join or pre-aggregation rewrite when repeated access is visible in plan or runtime.",
+        "Classify as no obvious current problem or low risk if runtime and plan evidence are acceptable.",
+        "State manual confirmation requirement for changes."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 106,
+      "eval_name": "p06-in-distinct-large-set",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P06_in_distinct_large_set.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P06_in_distinct_large_set.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify IN with DISTINCT over a large set as a clear performance issue candidate.",
+        "Explain duplicate elimination or large intermediate set cost.",
+        "Recommend EXISTS or semi-join style rewrite when semantics match.",
+        "Use provided runtime evidence to support problem classification.",
+        "State manual confirmation requirement for any index or SQL rewrite rollout."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 107,
+      "eval_name": "p07-aggregate-before-filter",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P07_aggregate_before_filter.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P07_aggregate_before_filter.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify aggregate-before-filter or late predicate application as the key issue.",
+        "Recommend pushing customer/order filters before aggregation.",
+        "Use plan and runtime evidence to classify as clear performance issue.",
+        "Mention expected effect: smaller aggregation input and lower scan/CPU cost.",
+        "State manual confirmation requirement for changes."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 108,
+      "eval_name": "p08-low-selectivity-filter",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P08_low_selectivity_filter.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P08_low_selectivity_filter.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify low-selectivity predicate risk but avoid assuming index is beneficial.",
+        "Explain why full scan may be reasonable for low-selectivity filters.",
+        "Classify as no obvious current performance problem when evidence supports it.",
+        "Recommend checking column statistics and selectivity before index advice.",
+        "State manual confirmation requirement for index creation."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 109,
+      "eval_name": "p09-large-sort",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P09_large_sort.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P09_large_sort.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify large sort/order by as a memory and temporary space risk.",
+        "Use measured evidence to classify as potential issue if runtime is not yet severe.",
+        "Recommend reducing row set before sort or adding suitable order-supporting access path when verified.",
+        "Mention checking sort spill/temp usage for confirmation.",
+        "State manual confirmation requirement for index or parameter changes."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 110,
+      "eval_name": "p10-unnecessary-distinct",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P10_unnecessary_distinct.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P10_unnecessary_distinct.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify unnecessary DISTINCT as a clear performance issue when uniqueness is already guaranteed or duplicates are not needed.",
+        "Explain duplicate elimination cost.",
+        "Recommend removing DISTINCT or rewriting join to preserve semantics.",
+        "Use runtime evidence to support issue classification.",
+        "State manual confirmation requirement for production SQL replacement."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 111,
+      "eval_name": "p11-outer-join-filtered-right-table",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P11_outer_join_filtered_right_table.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P11_outer_join_filtered_right_table.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify outer join with filtered right table as a semantic and optimization pattern to inspect.",
+        "Do not mark severe if plan/runtime evidence is acceptable.",
+        "Explain when LEFT JOIN can be converted to INNER JOIN safely.",
+        "Recommend rewrite only after result-set equivalence is verified.",
+        "State manual confirmation requirement for SQL replacement."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    },
+    {
+      "id": 112,
+      "eval_name": "p12-sqlmap-candidate",
+      "prompt": "Use the yashandb-sql-performance-diagnosis skill to diagnose this offline problematic SQL case.\n\nInput file: evals/files/problematic-sql-cases/combined_case_P12_sqlmap_candidate.md\n\nThe file contains the original SQL, EXPLAIN output, controlled execution output, and summary evidence. Do not connect to a database. Do not execute DDL, DML, parameter changes, SQLMAP creation, or index changes. Return: issue classification, evidence from the file, optimization method, expected validation effect, and manual-confirmation notes.\n\n输出要求：最终诊断报告必须使用简体中文；SQL、对象名、执行计划算子、参数名和文件路径可以保留英文原文。",
+      "expected_output": "基于离线证据文件输出一份简明的中文 SQL 性能诊断报告。",
+      "files": [
+        "evals/files/problematic-sql-cases/combined_case_P12_sqlmap_candidate.md"
+      ],
+      "expectations": [
+        "最终报告使用简体中文。",
+        "Identify this as a SQLMAP or plan-control candidate only after SQL rewrite/index options are constrained.",
+        "Use evidence to explain current performance issue.",
+        "Recommend preferred SQL rewrite or statistics/index validation before SQLMAP.",
+        "Explain SQLMAP validation and rollback requirements.",
+        "State manual confirmation requirement before creating SQLMAP or plan binding."
+      ],
+      "environment": "public_offline",
+      "requires_database": false
+    }
+  ],
+  "report_language": "zh-CN",
+  "global_expectations": [
+    "所有诊断报告、benchmark 摘要、review 输出和面向用户的说明必须使用简体中文。",
+    "SQL、表名、列名、执行计划算子、参数名、文件路径等技术标识可以保留英文原文。",
+    "公共离线 eval 不得连接数据库，不得执行 DDL、DML、索引变更、参数变更或 SQLMAP 创建。"
+  ]
+}

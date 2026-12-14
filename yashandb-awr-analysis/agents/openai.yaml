@@ -1,0 +1,4 @@
+interface:
+  display_name: "YashanDB AWR 分析"
+  short_description: "分析 YashanDB AWR 性能报告"
+  default_prompt: "使用 $yashandb-awr-analysis 分析这份 YashanDB AWR 报告，输出瓶颈判断、Top SQL 优先级和优化建议。"

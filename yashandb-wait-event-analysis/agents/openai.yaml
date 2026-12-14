@@ -1,0 +1,4 @@
+interface:
+  display_name: "YashanDB 等待事件诊断"
+  short_description: "定位 YashanDB 实时等待与性能瓶颈"
+  default_prompt: "使用 $yashandb-wait-event-analysis 分析当前 YashanDB 的 Top 等待事件，并关联会话和 SQL 给出可验证的根因判断。"

@@ -1,0 +1,32 @@
+YashanDB AWR excerpt
+=====================
+
+Database: PRODDB
+Instance: 1
+Snapshot begin: 2026-08-10 10:00:00
+Snapshot end:   2026-08-10 10:30:00
+Incident begin: 2026-08-10 10:05:00
+Incident end:   2026-08-10 10:20:00
+Elapsed: 1800 seconds
+DB Time: 1680 seconds
+
+Top Foreground Wait Events
+--------------------------
+Event                         Waits   Time(s)   Avg Wait(ms)   %DB time   Wait Class
+db file sequential read       12000       720             60        42.9   User I/O
+log file sync                  3000       180             60        10.7   Commit
+SQL*Net message from client   50000        20            0.4         1.2   Idle
+
+Top SQL by elapsed time
+-----------------------
+SQL_ID: ab12cd
+Module: order-api
+Elapsed time: 810 seconds
+CPU time: 90 seconds
+Physical reads: 950000
+Buffer gets: 1300000
+
+Notes
+-----
+This is an offline excerpt. It does not represent the current session state.
+Sensitive SQL text and host information have been removed.

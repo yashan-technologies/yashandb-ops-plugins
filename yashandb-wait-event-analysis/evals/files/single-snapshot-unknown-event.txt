@@ -1,0 +1,28 @@
+YashanDB wait-event collection
+==============================
+
+Collection time: 2026-08-10 11:00:00
+Database version: 23.2.1
+Collection type: one system snapshot plus one current-session sample
+
+V$SYSTEM_EVENT
+--------------
+EVENT             WAIT_CLASS   TOTAL_WAITS   TIME_WAITED
+unknown_event_x   User I/O             800         1200000
+log file sync     Commit               300          900000
+
+V$SESSION_WAIT
+--------------
+No rows returned.
+
+V$SESSION
+---------
+SID   STATUS   WAIT_EVENT   WAIT_CLASS   SQL_ID
+201   ACTIVE   null         null         k81m2
+202   ACTIVE   null         null         q19x7
+
+Collection limitations
+----------------------
+- No earlier V$SYSTEM_EVENT snapshot is available.
+- Instance restart or statistics-reset status is unknown.
+- No AWR covering the incident window is available.
